@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual Environment
+venv/
+env/
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# Database
+db.sqlite3
+
+# Media cache
+media/cache/
+
+# Windows
+Thumbs.db
+
+# macOS
+.DS_Store

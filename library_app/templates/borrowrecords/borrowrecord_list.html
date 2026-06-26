@@ -1,0 +1,445 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Borrow Records
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h1 class="fw-bold">
+
+            <i class="fas fa-book-reader text-warning"></i>
+
+            Borrow Records
+
+        </h1>
+
+        <p class="text-muted">
+
+            Manage all borrowing and returning transactions.
+
+        </p>
+
+    </div>
+
+    <a href="{% url 'borrowrecord_create' %}"
+       class="btn btn-warning btn-lg">
+
+        <i class="fas fa-plus"></i>
+
+        New Borrow
+
+    </a>
+
+</div>
+
+
+
+<!-- Search -->
+
+<div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-body">
+
+        <form method="GET">
+
+            <div class="row g-2">
+
+                <div class="col-md-9">
+
+                    <input
+                        type="text"
+                        name="q"
+                        class="form-control"
+                        placeholder="Search by book title or member name..."
+                        value="{{ query }}">
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <button
+                        type="submit"
+                        class="btn btn-warning w-100">
+
+                        <i class="fas fa-search"></i>
+
+                        Search
+
+                    </button>
+
+                </div>
+
+                <div class="col-md-1">
+
+                    <a href="{% url 'borrowrecord_list' %}"
+                       class="btn btn-secondary w-100">
+
+                        <i class="fas fa-rotate-left"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<div class="card shadow border-0">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Book</th>
+
+                        <th>Member</th>
+
+                        <th>Borrow Date</th>
+
+                        <th>Due Date</th>
+
+                        <th>Return Date</th>
+
+                        <th>Status</th>
+
+                        <th class="text-center">
+
+                            Late Days
+
+                        </th>
+
+                        <th width="180">
+
+                            Actions
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+                    {% for record in records %}
+
+<tr>
+
+    <td>
+
+        <strong>
+
+            {{ record.book }}
+
+        </strong>
+
+    </td>
+
+    <td>
+
+        {{ record.member }}
+
+    </td>
+
+    <td>
+
+        {{ record.borrow_date }}
+
+    </td>
+
+    <td>
+
+        {{ record.due_date }}
+
+    </td>
+
+    <td>
+
+        {% if record.return_date %}
+
+            {{ record.return_date }}
+
+        {% else %}
+
+            <span class="text-muted">
+
+                Not Returned
+
+            </span>
+
+        {% endif %}
+
+    </td>
+
+    <td>
+
+        {% if record.status == "Borrowed" %}
+
+            <span class="badge bg-primary">
+
+                Borrowed
+
+            </span>
+
+        {% elif record.status == "Returned" %}
+
+            <span class="badge bg-success">
+
+                Returned
+
+            </span>
+
+        {% elif record.status == "Returned Late" %}
+
+            <span class="badge bg-warning text-dark">
+
+                Returned Late
+
+            </span>
+
+        {% elif record.status == "Overdue" %}
+
+            <span class="badge bg-danger">
+
+                Overdue
+
+            </span>
+
+        {% endif %}
+
+    </td>
+
+    <td class="text-center">
+
+        {% if record.overdue_days > 0 %}
+
+            <span class="badge bg-danger">
+
+                {{ record.overdue_days }}
+
+            </span>
+
+        {% else %}
+
+            <span class="badge bg-success">
+
+                0
+
+            </span>
+
+        {% endif %}
+
+    </td>
+
+    <td>
+
+        <a href="{% url 'borrowrecord_update' record.pk %}"
+           class="btn btn-warning btn-sm">
+
+            <i class="fas fa-edit"></i>
+
+            Edit
+
+        </a>
+
+        <a href="{% url 'borrowrecord_delete' record.pk %}"
+           class="btn btn-danger btn-sm">
+
+            <i class="fas fa-trash"></i>
+
+            Delete
+
+        </a>
+
+    </td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+    <td colspan="8"
+        class="text-center py-5">
+
+        <i class="fas fa-book-reader fa-3x text-secondary mb-3"></i>
+
+        {% if query %}
+
+            <h4>
+
+                No borrow records match your search.
+
+            </h4>
+
+            <p class="text-muted">
+
+                No borrowing records were found matching
+
+                <strong>
+
+                    "{{ query }}"
+
+                </strong>
+
+            </p>
+
+            <a href="{% url 'borrowrecord_list' %}"
+               class="btn btn-warning">
+
+                <i class="fas fa-list"></i>
+
+                Show All Records
+
+            </a>
+
+        {% else %}
+
+            <h4>
+
+                No borrow records found.
+
+            </h4>
+
+            <p class="text-muted">
+
+                Click "New Borrow" to create the first borrowing record.
+
+            </p>
+
+        {% endif %}
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- Pagination -->
+
+{% if records.has_other_pages %}
+
+<nav class="mt-4">
+
+    <ul class="pagination justify-content-center">
+
+        {% if records.has_previous %}
+
+            <li class="page-item">
+
+                <a class="page-link"
+                   href="?q={{ query }}&page={{ records.previous_page_number }}">
+
+                    Previous
+
+                </a>
+
+            </li>
+
+        {% else %}
+
+            <li class="page-item disabled">
+
+                <span class="page-link">
+
+                    Previous
+
+                </span>
+
+            </li>
+
+        {% endif %}
+
+
+
+        {% for num in records.paginator.page_range %}
+
+            {% if records.number == num %}
+
+                <li class="page-item active">
+
+                    <span class="page-link">
+
+                        {{ num }}
+
+                    </span>
+
+                </li>
+
+            {% else %}
+
+                <li class="page-item">
+
+                    <a class="page-link"
+                       href="?q={{ query }}&page={{ num }}">
+
+                        {{ num }}
+
+                    </a>
+
+                </li>
+
+            {% endif %}
+
+        {% endfor %}
+
+
+
+        {% if records.has_next %}
+
+            <li class="page-item">
+
+                <a class="page-link"
+                   href="?q={{ query }}&page={{ records.next_page_number }}">
+
+                    Next
+
+                </a>
+
+            </li>
+
+        {% else %}
+
+            <li class="page-item disabled">
+
+                <span class="page-link">
+
+                    Next
+
+                </span>
+
+            </li>
+
+        {% endif %}
+
+    </ul>
+
+</nav>
+
+{% endif %}
+
+{% endblock %}

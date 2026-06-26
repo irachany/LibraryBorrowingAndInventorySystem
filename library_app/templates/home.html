@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="text-center mb-5">
+
+    <h1 class="fw-bold">
+
+        <i class="fas fa-chart-line text-primary"></i>
+
+        Dashboard
+
+    </h1>
+
+    <p class="text-muted">
+
+        Welcome to the Library Borrowing & Inventory System
+
+    </p>
+
+</div>
+
+
+<div class="row g-4">
+
+
+    <div class="col-lg-4 col-md-6">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-body text-center">
+
+                <i class="fas fa-book fa-3x text-primary mb-3"></i>
+
+                <h5>Total Books</h5>
+
+                <h2>{{ total_books }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-lg-4 col-md-6">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-body text-center">
+
+                <i class="fas fa-users fa-3x text-success mb-3"></i>
+
+                <h5>Total Members</h5>
+
+                <h2>{{ total_members }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-lg-4 col-md-6">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-body text-center">
+
+                <i class="fas fa-book-reader fa-3x text-warning mb-3"></i>
+
+                <h5>Borrowed Books</h5>
+
+                <h2>{{ borrowed_books }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-lg-6">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-body text-center">
+
+                <i class="fas fa-check-circle fa-3x text-info mb-3"></i>
+
+                <h5>Available Copies</h5>
+
+                <h2>{{ available_books }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-lg-6">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-body text-center">
+
+                <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+
+                <h5>Overdue Books</h5>
+
+                <h2>{{ overdue_books }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<hr class="my-5">
+
+
+<div class="row text-center">
+
+
+    <div class="col-md-4 mb-3">
+
+        <a href="{% url 'book_list' %}"
+           class="btn btn-primary btn-lg w-100">
+
+            <i class="fas fa-book"></i>
+
+            Manage Books
+
+        </a>
+
+    </div>
+
+
+    <div class="col-md-4 mb-3">
+
+        <a href="{% url 'member_list' %}"
+           class="btn btn-success btn-lg w-100">
+
+            <i class="fas fa-users"></i>
+
+            Manage Members
+
+        </a>
+
+    </div>
+
+
+    <div class="col-md-4 mb-3">
+
+        <a href="{% url 'borrowrecord_list' %}"
+           class="btn btn-warning btn-lg w-100">
+
+            <i class="fas fa-book-reader"></i>
+
+            Borrow Records
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

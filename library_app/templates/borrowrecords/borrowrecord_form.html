@@ -1,0 +1,222 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{% if form.instance.pk %}
+Update Borrow Record
+{% else %}
+New Borrow Record
+{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-warning">
+
+                <h3 class="mb-0 text-dark">
+
+                    {% if form.instance.pk %}
+
+                        <i class="fas fa-edit"></i>
+
+                        Update Borrow Record
+
+                    {% else %}
+
+                        <i class="fas fa-book-reader"></i>
+
+                        New Borrow Record
+
+                    {% endif %}
+
+                </h3>
+
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+
+                        <div class="alert alert-danger">
+
+                            {{ form.non_field_errors }}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label fw-bold">
+
+                                <i class="fas fa-book"></i>
+
+                                Book
+
+                            </label>
+
+                            {{ form.book }}
+
+                            <div class="text-danger">
+
+                                {{ form.book.errors }}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label fw-bold">
+
+                                <i class="fas fa-user"></i>
+
+                                Member
+
+                            </label>
+
+                            {{ form.member }}
+
+                            <div class="text-danger">
+
+                                {{ form.member.errors }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label fw-bold">
+
+                                <i class="fas fa-calendar-alt"></i>
+
+                                Borrow Date
+
+                            </label>
+
+                            {{ form.borrow_date }}
+
+                            <div class="text-danger">
+
+                                {{ form.borrow_date.errors }}
+
+                            </div>
+
+                            <small class="text-muted">
+
+                                Due date will be calculated automatically
+                                (14 days after borrowing).
+
+                            </small>
+
+                        </div>
+
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label fw-bold">
+
+                                <i class="fas fa-undo"></i>
+
+                                Return Date
+
+                            </label>
+
+                            {{ form.return_date }}
+
+                            <div class="text-danger">
+
+                                {{ form.return_date.errors }}
+
+                            </div>
+
+                            <small class="text-muted">
+
+                                Leave empty until the book is returned.
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    {% if form.instance.pk %}
+
+                        <div class="alert alert-info">
+
+                            <strong>Status:</strong>
+
+                            {{ form.instance.status }}
+
+                            <br>
+
+                            <strong>Due Date:</strong>
+
+                            {{ form.instance.due_date }}
+
+                            <br>
+
+                            <strong>Late Days:</strong>
+
+                            {{ form.instance.overdue_days }}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between">
+
+                        <a href="{% url 'borrowrecord_list' %}"
+                           class="btn btn-secondary">
+
+                            <i class="fas fa-arrow-left"></i>
+
+                            Back
+
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-warning">
+
+                            <i class="fas fa-save"></i>
+
+                            Save Borrow Record
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

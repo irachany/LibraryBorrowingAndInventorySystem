@@ -1,0 +1,199 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        {% block title %}
+
+            Library Borrowing & Inventory System
+
+        {% endblock %}
+
+    </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body class="bg-light">
+
+
+<!-- Navigation -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold"
+           href="{% url 'home' %}">
+
+            <i class="fas fa-book-open me-2"></i>
+
+            Library Borrowing & Inventory System
+
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse"
+             id="navbarNav">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+
+                    <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active fw-bold{% endif %}"
+                       href="{% url 'home' %}">
+
+                        <i class="fas fa-home"></i>
+
+                        Dashboard
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link {% if 'book' in request.resolver_match.url_name %}active fw-bold{% endif %}"
+                       href="{% url 'book_list' %}">
+
+                        <i class="fas fa-book"></i>
+
+                        Books
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link {% if 'member' in request.resolver_match.url_name %}active fw-bold{% endif %}"
+                       href="{% url 'member_list' %}">
+
+                        <i class="fas fa-users"></i>
+
+                        Members
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link {% if 'borrowrecord' in request.resolver_match.url_name %}active fw-bold{% endif %}"
+                       href="{% url 'borrowrecord_list' %}">
+
+                        <i class="fas fa-book-reader"></i>
+
+                        Borrow Records
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- Main Content -->
+
+<div class="container py-5">
+
+
+    <!-- Django Messages -->
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show shadow-sm"
+                 role="alert">
+
+                {% if message.tags == 'success' %}
+
+                    <i class="fas fa-check-circle me-2"></i>
+
+                {% elif message.tags == 'warning' %}
+
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+
+                {% elif message.tags == 'error' %}
+
+                    <i class="fas fa-times-circle me-2"></i>
+
+                {% else %}
+
+                    <i class="fas fa-info-circle me-2"></i>
+
+                {% endif %}
+
+                {{ message }}
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+
+                </button>
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    {% block content %}
+
+    {% endblock %}
+
+</div>
+
+
+<!-- Footer -->
+
+<footer class="bg-dark text-white text-center py-3 mt-5">
+
+    <div class="container">
+
+        <small>
+
+            © 2026 Library Borrowing & Inventory System |
+            Developed with Django & Bootstrap
+
+        </small>
+
+    </div>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

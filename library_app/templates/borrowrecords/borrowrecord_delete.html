@@ -1,0 +1,282 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Delete Borrow Record
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <div class="card shadow border-danger">
+
+            <div class="card-header bg-danger text-white">
+
+                <h3 class="mb-0">
+
+                    <i class="fas fa-trash-alt"></i>
+
+                    Delete Borrow Record
+
+                </h3>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="text-center mb-4">
+
+                    <i class="fas fa-exclamation-triangle
+                              text-danger
+                              fa-5x
+                              mb-3"></i>
+
+                    <h4>
+
+                        Are you sure?
+
+                    </h4>
+
+                    <p class="text-muted">
+
+                        You are about to permanently delete this borrow record.
+
+                    </p>
+
+                </div>
+
+                <div class="card bg-light">
+
+                    <div class="card-body">
+
+                        <table class="table table-borderless">
+
+                            <tr>
+
+                                <th width="180">
+
+                                    Book
+
+                                </th>
+
+                                <td>
+
+                                    {{ record.book }}
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>
+
+                                    Member
+
+                                </th>
+
+                                <td>
+
+                                    {{ record.member }}
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>
+
+                                    Borrow Date
+
+                                </th>
+
+                                <td>
+
+                                    {{ record.borrow_date }}
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>
+
+                                    Due Date
+
+                                </th>
+
+                                <td>
+
+                                    {{ record.due_date }}
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>
+
+                                    Return Date
+
+                                </th>
+
+                                <td>
+
+                                    {% if record.return_date %}
+
+                                        {{ record.return_date }}
+
+                                    {% else %}
+
+                                        <span class="text-muted">
+
+                                            Not Returned
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>
+
+                                    Status
+
+                                </th>
+
+                                <td>
+
+                                    {% if record.status == "Borrowed" %}
+
+                                        <span class="badge bg-primary">
+
+                                            Borrowed
+
+                                        </span>
+
+                                    {% elif record.status == "Returned" %}
+
+                                        <span class="badge bg-success">
+
+                                            Returned
+
+                                        </span>
+
+                                    {% elif record.status == "Returned Late" %}
+
+                                        <span class="badge bg-warning text-dark">
+
+                                            Returned Late
+
+                                        </span>
+
+                                    {% elif record.status == "Overdue" %}
+
+                                        <span class="badge bg-danger">
+
+                                            Overdue
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <th>
+
+                                    Late Days
+
+                                </th>
+
+                                <td>
+
+                                    {% if record.overdue_days > 0 %}
+
+                                        <span class="badge bg-danger">
+
+                                            {{ record.overdue_days }}
+
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-success">
+
+                                            0
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <div class="alert alert-warning mt-4">
+
+                    <i class="fas fa-info-circle"></i>
+
+                    <strong>Important:</strong>
+
+                    If this borrow record represents a book that has not yet
+                    been returned, deleting it will restore the available copy
+                    automatically.
+
+                </div>
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <div class="d-flex justify-content-between mt-4">
+
+                        <a href="{% url 'borrowrecord_list' %}"
+                           class="btn btn-secondary">
+
+                            <i class="fas fa-arrow-left"></i>
+
+                            Cancel
+
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-danger">
+
+                            <i class="fas fa-trash"></i>
+
+                            Delete Borrow Record
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

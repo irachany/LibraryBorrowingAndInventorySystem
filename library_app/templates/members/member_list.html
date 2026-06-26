@@ -1,0 +1,390 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Members
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h1 class="fw-bold">
+
+            <i class="fas fa-users text-success"></i>
+
+            Members
+
+        </h1>
+
+        <p class="text-muted">
+
+            Manage all registered library members.
+
+        </p>
+
+    </div>
+
+    <a href="{% url 'member_create' %}"
+       class="btn btn-success btn-lg">
+
+        <i class="fas fa-user-plus"></i>
+
+        Add Member
+
+    </a>
+
+</div>
+
+
+
+<!-- Statistics -->
+
+<div class="row mb-4">
+
+    <div class="col-lg-4 col-md-6">
+
+        <div class="card shadow-sm border-0 h-100">
+
+            <div class="card-body text-center">
+
+                <i class="fas fa-users fa-2x text-success mb-3"></i>
+
+                <h6 class="text-muted">
+
+                    Total Members
+
+                </h6>
+
+                <h2>
+
+                    {{ total_members }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- Search -->
+
+<div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-body">
+
+        <form method="GET">
+
+            <div class="row g-2">
+
+                <div class="col-md-9">
+
+                    <input
+                        type="text"
+                        name="q"
+                        class="form-control"
+                        placeholder="Search by first name, last name, email or phone..."
+                        value="{{ query }}">
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <button
+                        type="submit"
+                        class="btn btn-success w-100">
+
+                        <i class="fas fa-search"></i>
+
+                        Search
+
+                    </button>
+
+                </div>
+
+                <div class="col-md-1">
+
+                    <a href="{% url 'member_list' %}"
+                       class="btn btn-secondary w-100">
+
+                        <i class="fas fa-rotate-left"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+<!-- Members Table -->
+
+<div class="card shadow border-0">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Name</th>
+
+                        <th>Email</th>
+
+                        <th>Phone</th>
+
+                        <th>Address</th>
+
+                        <th width="180">
+
+                            Actions
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for member in members %}
+
+                    <tr>
+
+                        <td>
+
+                            <strong>
+
+                                {{ member.first_name }}
+
+                                {{ member.last_name }}
+
+                            </strong>
+
+                        </td>
+
+                        <td>
+
+                            {{ member.email }}
+
+                        </td>
+
+                        <td>
+
+                            {{ member.phone }}
+
+                        </td>
+
+                        <td>
+
+                            {{ member.address|truncatechars:40 }}
+
+                        </td>
+
+                        <td>
+
+                            <a href="{% url 'member_update' member.id %}"
+                               class="btn btn-warning btn-sm">
+
+                                <i class="fas fa-edit"></i>
+
+                                Edit
+
+                            </a>
+
+                            <a href="{% url 'member_delete' member.id %}"
+                               class="btn btn-danger btn-sm">
+
+                                <i class="fas fa-trash"></i>
+
+                                Delete
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+
+                        <td colspan="5"
+                            class="text-center py-5">
+
+                            <i class="fas fa-users fa-3x text-secondary mb-3"></i>
+
+                            {% if query %}
+
+                                <h4>
+
+                                    No members match your search.
+
+                                </h4>
+
+                                <p class="text-muted">
+
+                                    No members were found matching
+
+                                    <strong>
+
+                                        "{{ query }}"
+
+                                    </strong>
+
+                                </p>
+
+                                <a href="{% url 'member_list' %}"
+                                   class="btn btn-success">
+
+                                    <i class="fas fa-list"></i>
+
+                                    Show All Members
+
+                                </a>
+
+                            {% else %}
+
+                                <h4>
+
+                                    No members found.
+
+                                </h4>
+
+                                <p class="text-muted">
+
+                                    Click "Add Member" to register the first member.
+
+                                </p>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- Pagination -->
+
+{% if members.has_other_pages %}
+
+<nav class="mt-4">
+
+    <ul class="pagination justify-content-center">
+
+        {% if members.has_previous %}
+
+        <li class="page-item">
+
+            <a class="page-link"
+               href="?q={{ query }}&page={{ members.previous_page_number }}">
+
+                Previous
+
+            </a>
+
+        </li>
+
+        {% else %}
+
+        <li class="page-item disabled">
+
+            <span class="page-link">
+
+                Previous
+
+            </span>
+
+        </li>
+
+        {% endif %}
+
+
+
+        {% for num in members.paginator.page_range %}
+
+            {% if members.number == num %}
+
+                <li class="page-item active">
+
+                    <span class="page-link">
+
+                        {{ num }}
+
+                    </span>
+
+                </li>
+
+            {% else %}
+
+                <li class="page-item">
+
+                    <a class="page-link"
+                       href="?q={{ query }}&page={{ num }}">
+
+                        {{ num }}
+
+                    </a>
+
+                </li>
+
+            {% endif %}
+
+        {% endfor %}
+
+
+
+        {% if members.has_next %}
+
+        <li class="page-item">
+
+            <a class="page-link"
+               href="?q={{ query }}&page={{ members.next_page_number }}">
+
+                Next
+
+            </a>
+
+        </li>
+
+        {% else %}
+
+        <li class="page-item disabled">
+
+            <span class="page-link">
+
+                Next
+
+            </span>
+
+        </li>
+
+        {% endif %}
+
+    </ul>
+
+</nav>
+
+{% endif %}
+
+{% endblock %}

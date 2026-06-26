@@ -1,0 +1,208 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{% if form.instance.pk %}
+Edit Book
+{% else %}
+Add Book
+{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <div class="card shadow border-0">
+
+            <div class="card-header bg-primary text-white">
+
+                <h3 class="mb-0">
+
+                    {% if form.instance.pk %}
+
+                        <i class="fas fa-edit"></i>
+
+                        Edit Book
+
+                    {% else %}
+
+                        <i class="fas fa-plus-circle"></i>
+
+                        Add New Book
+
+                    {% endif %}
+
+                </h3>
+
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST"
+                      enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+
+                        <div class="alert alert-danger">
+
+                            {{ form.non_field_errors }}
+
+                        </div>
+
+                    {% endif %}
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label fw-bold">
+
+                                Title
+
+                            </label>
+
+                            {{ form.title }}
+
+                            <div class="text-danger">
+
+                                {{ form.title.errors }}
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label fw-bold">
+
+                                Author
+
+                            </label>
+
+                            {{ form.author }}
+
+                            <div class="text-danger">
+
+                                {{ form.author.errors }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label fw-bold">
+
+                                ISBN
+
+                            </label>
+
+                            {{ form.isbn }}
+
+                            <div class="text-danger">
+
+                                {{ form.isbn.errors }}
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label fw-bold">
+
+                                Total Copies
+
+                            </label>
+
+                            {{ form.total_copies }}
+
+                            <div class="text-danger">
+
+                                {{ form.total_copies.errors }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="form-label fw-bold">
+
+                            Book Cover
+
+                        </label>
+
+                        {{ form.cover_image }}
+
+                        <div class="text-danger">
+
+                            {{ form.cover_image.errors }}
+
+                        </div>
+
+                    </div>
+
+                    {% if form.instance.cover_image %}
+
+                        <div class="mb-4">
+
+                            <p class="fw-bold">
+
+                                Current Cover
+
+                            </p>
+
+                            <img src="{{ form.instance.cover_image.url }}"
+                                 class="img-thumbnail shadow"
+                                 width="180">
+
+                        </div>
+
+                    {% endif %}
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between">
+
+                        <a href="{% url 'book_list' %}"
+                           class="btn btn-secondary">
+
+                            <i class="fas fa-arrow-left"></i>
+
+                            Back
+
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-success">
+
+                            <i class="fas fa-save"></i>
+
+                            Save Book
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
