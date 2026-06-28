@@ -25,9 +25,11 @@ SECRET_KEY = "django-insecure-t&kddc%8v&ak3dj#x5+&twnte+sjhvfbyd7feep9!0@$9&62uv
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
-
+ALLOWED_HOSTS = [
+    '127.0.0.1',
+    'localhost',
+    '192.168.161.128',
+]
 # Application definition
 
 INSTALLED_APPS = [
@@ -79,7 +81,7 @@ DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
         "NAME": "library_db",
-        "USER": "root",
+        "USER": "django",
         "PASSWORD": "Admin@123",
         "HOST": "localhost",
         "PORT": "3306",

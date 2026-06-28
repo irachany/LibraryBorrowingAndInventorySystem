@@ -13,19 +13,40 @@ class Book(models.Model):
     available_copies = models.PositiveIntegerField(default=1)
 
     cover_image = models.ImageField(
-        upload_to='book_covers/',
+        upload_to="book_covers/",
         blank=True,
-        null=True
+        null=True,
     )
 
     def save(self, *args, **kwargs):
-        # When creating a new book,
-        # available copies = total copies
+
+        # New book
         if self.pk is None:
             self.available_copies = self.total_copies
 
+        # Existing book
+        else:
+            old_book = Book.objects.get(pk=self.pk)
+
+            difference = self.total_copies - old_book.total_copies
+
+            if difference != 0:
+                self.available_copies += difference
+
+            # Prevent negative available copies
+            if self.available_copies < 0:
+                raise ValidationError(
+                    "Total copies cannot be less than borrowed copies."
+                )
+
         super().save(*args, **kwargs)
 
+    @property
+    def borrowed_copies(self):
+        return self.total_copies - self.available_copies
+
+    def __str__(self):
+        return self.title
     @property
     def borrowed_copies(self):
         return self.total_copies - self.available_copies

@@ -1,0 +1,14 @@
+nohup: ignoring input
+[2026-06-28 03:20:35 +0000] [3914] [INFO] Starting gunicorn 26.0.0
+[2026-06-28 03:20:35 +0000] [3914] [INFO] Listening at: http://127.0.0.1:8000 (3914)
+[2026-06-28 03:20:35 +0000] [3914] [INFO] Using worker: sync
+[2026-06-28 03:20:35 +0000] [3915] [INFO] Booting worker with pid: 3915
+[2026-06-28 03:20:35 +0000] [3914] [INFO] Control socket listening at /run/user/1001/gunicorn.ctl
+[2026-06-28 04:22:14 +0000] [3914] [CRITICAL] WORKER TIMEOUT (pid:3915)
+[2026-06-28 04:22:14 +0000] [3915] [INFO] Worker exiting (pid: 3915)
+[2026-06-28 04:22:15 +0000] [3914] [INFO] Handling signal: hup
+[2026-06-28 04:22:15 +0000] [3914] [INFO] Hang up: Master
+[2026-06-28 04:22:16 +0000] [4081] [INFO] Booting worker with pid: 4081
+[2026-06-28 04:22:16 +0000] [3914] [WARNING] Worker (pid:3915) was sent SIGHUP!
+[2026-06-28 04:22:16 +0000] [3914] [INFO] Control socket listening at /run/user/1001/gunicorn.ctl
+Not Found: /api/borrowrecords/
